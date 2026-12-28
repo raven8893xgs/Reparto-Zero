@@ -681,3 +681,33 @@ h1, h2, h3, blockquote {
     padding: 1rem;
   }
 }
+/* Menu: hamburger anche su schermi medi */
+.nav-wrap { position: relative; }
+
+@media (max-width: 980px) {
+  .menu-toggle { display: inline-block; }
+  .site-nav {
+    position: absolute;
+    left: 1rem;
+    right: 1rem;
+    top: calc(100% + 0.6rem);
+    display: grid;
+    gap: 0.2rem;
+    padding: 0.8rem;
+    border-radius: 18px;
+    border: 1px solid var(--line);
+    background: rgba(15, 16, 12, 0.96);
+    backdrop-filter: blur(14px);
+    box-shadow: var(--shadow);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-8px);
+    transition: 0.25s ease;
+  }
+  .site-nav.open {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+  }
+  .site-nav a { padding: 0.85rem 0.5rem; }
+}
